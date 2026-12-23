@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<!DOCTYPE lmms-project>
+<lmms-project version="1.0" creator="LMMS" creatorversion="1.2.2" type="song">
+  <head bpm="75" timesig_denominator="4" mastervol="100" masterpitch="0" timesig_numerator="4"/>
+  <song>
+    <trackcontainer width="600" y="8" minimized="0" x="5" visible="1" height="300" maximized="0" type="song">
+      <track name="TripleOscillator" solo="0" muted="0" type="0">
+        <instrumenttrack basenote="57" pan="0" pitch="0" fxch="0" pitchrange="1" usemasterpitch="1" vol="100">
+          <instrument name="tripleoscillator">
+            <tripleoscillator coarse0="0" pan1="0" finel0="0" phoffset0="0" userwavefile2="" finer1="0" stphdetun1="0" modalgo2="2" coarse1="-12" vol1="33" phoffset1="0" pan2="0" stphdetun0="0" wavetype1="0" vol0="33" finer0="0" phoffset2="0" finel2="0" coarse2="-24" modalgo3="2" userwavefile1="" vol2="33" userwavefile0="" finel1="0" wavetype0="0" pan0="0" wavetype2="0" finer2="0" modalgo1="2" stphdetun2="0"/>
+          </instrument>
+          <eldata ftype="0" fcut="14000" fres="0.5" fwet="0">
+            <elvol lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elcut lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elres lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+          </eldata>
+          <chordcreator chordrange="1" chord="0" chord-enabled="0"/>
+          <arpeggiator arptime_syncmode="0" arpgate="100" arpmiss="0" arprange="1" arptime_denominator="4" arpmode="0" arp-enabled="0" arptime="100" arpdir="0" arp="0" arpcycle="0" arpskip="0" arptime_numerator="4"/>
+          <midiport inputcontroller="0" inputchannel="0" outputchannel="1" outputprogram="1" readable="0" fixedoutputvelocity="-1" writable="0" outputcontroller="0" fixedoutputnote="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain enabled="0" numofeffects="0"/>
+        </instrumenttrack>
+      </track>
+      <track name="Sample track" solo="0" muted="0" type="2">
+        <sampletrack pan="0" vol="100">
+          <fxchain enabled="0" numofeffects="0"/>
+        </sampletrack>
+      </track>
+      <track name="Beat/Bassline 0" solo="0" muted="0" type="1">
+        <bbtrack>
+          <trackcontainer width="700" y="8" minimized="0" x="610" visible="0" height="400" maximized="0" type="bbtrackcontainer">
+            <track name="Kicker" solo="0" muted="0" type="0">
+              <instrumenttrack basenote="57" pan="0" pitch="0" fxch="0" pitchrange="1" usemasterpitch="1" vol="100">
+                <instrument name="kicker">
+                  <kicker env="0.163" dist="0.8" distend="0.8" version="1" click="0.4" slope="0.06" endfreq="40" gain="1" decay_syncmode="0" endnote="0" decay_denominator="4" startfreq="150" decay="440" startnote="1" decay_numerator="4" noise="0"/>
+                </instrument>
+                <eldata ftype="0" fcut="14000" fres="0.5" fwet="0">
+                  <elvol lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+                  <elcut lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+                  <elres lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+                </eldata>
+                <chordcreator chordrange="1" chord="0" chord-enabled="0"/>
+                <arpeggiator arptime_syncmode="0" arpgate="100" arpmiss="0" arprange="1" arptime_denominator="4" arpmode="0" arp-enabled="0" arptime="100" arpdir="0" arp="0" arpcycle="0" arpskip="0" arptime_numerator="4"/>
+                <midiport inputcontroller="0" inputchannel="0" outputchannel="1" outputprogram="1" readable="0" fixedoutputvelocity="-1" writable="0" outputcontroller="0" fixedoutputnote="-1" fixedinputvelocity="-1" basevelocity="63"/>
+                <fxchain enabled="0" numofeffects="0"/>
+              </instrumenttrack>
+              <pattern steps="16" pos="0" name="Kicker" muted="0" type="0"/>
+            </track>
+          </trackcontainer>
+        </bbtrack>
+      </track>
+      <track name="Automation track" solo="0" muted="0" type="5">
+        <automationtrack/>
+      </track>
+      <track name="GeneralUser-GS" solo="0" muted="0" type="0">
+        <instrumenttrack basenote="49" pan="0" pitch="0" fxch="0" pitchrange="1" usemasterpitch="1" vol="100">
+          <instrument name="sf2player">
+            <sf2player chorusNum="1" src="C:/Users/Salvador Guerra/Downloads/GeneralUser-GS/GeneralUser-GS.sf2" chorusSpeed="0.3" reverbDamping="0" reverbWidth="0.5" gain="1" reverbOn="0" chorusDepth="8" bank="0" reverbLevel="0.9" reverbRoomSize="0.3" patch="42" chorusOn="0" chorusLevel="2"/>
+          </instrument>
+          <eldata ftype="0" fcut="14000" fres="0.5" fwet="0">
+            <elvol lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elcut lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elres lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+          </eldata>
+          <chordcreator chordrange="1" chord="0" chord-enabled="0"/>
+          <arpeggiator arptime_syncmode="0" arpgate="100" arpmiss="0" arprange="1" arptime_denominator="4" arpmode="0" arp-enabled="0" arptime="200" arpdir="0" arp="0" arpcycle="0" arpskip="0" arptime_numerator="4"/>
+          <midiport inputcontroller="0" inputchannel="0" outputchannel="1" outputprogram="1" readable="0" fixedoutputvelocity="-1" writable="0" outputcontroller="0" fixedoutputnote="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain enabled="0" numofeffects="0"/>
+        </instrumenttrack>
+        <pattern steps="16" pos="384" name="GeneralUser-GS" muted="0" type="1">
+          <note key="36" pan="0" pos="24" len="108" vol="74"/>
+          <note key="35" pan="0" pos="156" len="108" vol="74"/>
+          <note key="34" pan="0" pos="288" len="108" vol="74"/>
+          <note key="35" pan="0" pos="432" len="108" vol="74"/>
+          <note key="33" pan="0" pos="564" len="108" vol="74"/>
+          <note key="35" pan="0" pos="720" len="36" vol="51"/>
+          <note key="28" pan="0" pos="720" len="192" vol="51"/>
+          <note key="36" pan="0" pos="768" len="36" vol="89"/>
+          <note key="34" pan="0" pos="816" len="36" vol="85"/>
+          <note key="36" pan="0" pos="864" len="36" vol="87"/>
+          <note key="34" pan="0" pos="972" len="144" vol="85"/>
+          <note key="36" pan="0" pos="1152" len="24" vol="85"/>
+          <note key="35" pan="0" pos="1188" len="24" vol="85"/>
+          <note key="34" pan="0" pos="1224" len="24" vol="85"/>
+          <note key="33" pan="0" pos="1260" len="24" vol="85"/>
+          <note key="32" pan="0" pos="1296" len="24" vol="85"/>
+          <note key="33" pan="0" pos="1332" len="48" vol="85"/>
+          <note key="33" pan="0" pos="1380" len="48" vol="85"/>
+        </pattern>
+      </track>
+      <track name="GeneralUser-GS" solo="0" muted="0" type="0">
+        <instrumenttrack basenote="57" pan="-0.1" pitch="0" fxch="0" pitchrange="1" usemasterpitch="1" vol="100">
+          <instrument name="sf2player">
+            <sf2player chorusNum="3" src="C:/Users/Salvador Guerra/Downloads/GeneralUser-GS/GeneralUser-GS.sf2" chorusSpeed="0.3" reverbDamping="0" reverbWidth="0.5" gain="1" reverbOn="0" chorusDepth="8" bank="0" reverbLevel="0.9" reverbRoomSize="0.2" patch="60" chorusOn="0" chorusLevel="2"/>
+          </instrument>
+          <eldata ftype="0" fcut="14000" fres="0.5" fwet="0">
+            <elvol lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elcut lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elres lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+          </eldata>
+          <chordcreator chordrange="1" chord="0" chord-enabled="0"/>
+          <arpeggiator arptime_syncmode="0" arpgate="100" arpmiss="0" arprange="1" arptime_denominator="4" arpmode="0" arp-enabled="0" arptime="200" arpdir="0" arp="0" arpcycle="0" arpskip="0" arptime_numerator="4"/>
+          <midiport inputcontroller="0" inputchannel="0" outputchannel="1" outputprogram="1" readable="0" fixedoutputvelocity="-1" writable="0" outputcontroller="0" fixedoutputnote="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain enabled="0" numofeffects="0"/>
+        </instrumenttrack>
+        <pattern steps="16" pos="192" name="GeneralUser-GS" muted="0" type="1">
+          <note key="52" pan="0" pos="12" len="60" vol="95"/>
+          <note key="48" pan="0" pos="60" len="24" vol="61"/>
+          <note key="51" pan="0" pos="84" len="144" vol="127"/>
+          <note key="50" pan="0" pos="240" len="144" vol="127"/>
+          <note key="49" pan="0" pos="396" len="144" vol="127"/>
+          <note key="49" pan="0" pos="552" len="144" vol="85"/>
+          <note key="47" pan="0" pos="564" len="144" vol="127"/>
+          <note key="51" pan="0" pos="720" len="144" vol="85"/>
+          <note key="49" pan="0" pos="732" len="144" vol="134"/>
+          <note key="49" pan="0" pos="900" len="144" vol="63"/>
+          <note key="47" pan="0" pos="924" len="144" vol="134"/>
+          <note key="48" pan="0" pos="1104" len="72" vol="134"/>
+          <note key="49" pan="0" pos="1176" len="72" vol="93"/>
+          <note key="47" pan="0" pos="1212" len="72" vol="134"/>
+          <note key="49" pan="0" pos="1296" len="24" vol="114"/>
+          <note key="48" pan="0" pos="1320" len="24" vol="123"/>
+          <note key="49" pan="0" pos="1356" len="24" vol="131"/>
+          <note key="55" pan="0" pos="1368" len="120" vol="68"/>
+          <note key="48" pan="0" pos="1392" len="24" vol="129"/>
+          <note key="49" pan="0" pos="1428" len="120" vol="129"/>
+          <note key="53" pan="0" pos="1500" len="120" vol="68"/>
+          <note key="48" pan="0" pos="1560" len="120" vol="129"/>
+          <note key="54" pan="0" pos="1680" len="120" vol="68"/>
+          <note key="50" pan="0" pos="1692" len="120" vol="129"/>
+        </pattern>
+      </track>
+      <track width="262" y="0" minimized="0" x="871" name="GeneralUser-GS" visible="1" height="467" solo="0" muted="0" maximized="0" tab="0" type="0">
+        <instrumenttrack basenote="54" pan="0" pitch="0" fxch="0" pitchrange="1" usemasterpitch="1" vol="100">
+          <instrument name="sf2player">
+            <sf2player chorusNum="3" src="C:/Users/Salvador Guerra/Downloads/GeneralUser-GS/GeneralUser-GS.sf2" chorusSpeed="0.3" reverbDamping="0" reverbWidth="0.5" gain="1" reverbOn="0" chorusDepth="8" bank="0" reverbLevel="0.9" reverbRoomSize="0.2" patch="91" chorusOn="0" chorusLevel="2"/>
+          </instrument>
+          <eldata ftype="0" fcut="14000" fres="0.5" fwet="0">
+            <elvol lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elcut lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+            <elres lspd_denominator="4" lspd_syncmode="0" ctlenvamt="0" lshp="0" lpdel="0" amt="0" latt="0" userwavefile="" att="0" dec="0.5" x100="0" rel="0.1" sustain="0.5" pdel="0" hold="0.5" lamt="0" lspd_numerator="4" lspd="0.1"/>
+          </eldata>
+          <chordcreator chordrange="1" chord="0" chord-enabled="0"/>
+          <arpeggiator arptime_syncmode="0" arpgate="100" arpmiss="0" arprange="1" arptime_denominator="4" arpmode="0" arp-enabled="0" arptime="200" arpdir="0" arp="0" arpcycle="0" arpskip="0" arptime_numerator="4"/>
+          <midiport inputcontroller="0" inputchannel="0" outputchannel="1" outputprogram="1" readable="0" fixedoutputvelocity="-1" writable="0" outputcontroller="0" fixedoutputnote="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain enabled="0" numofeffects="0"/>
+        </instrumenttrack>
+        <pattern steps="16" pos="0" name="GeneralUser-GS" muted="0" type="1">
+          <note key="52" pan="0" pos="0" len="132" vol="123"/>
+          <note key="38" pan="0" pos="12" len="108" vol="85"/>
+          <note key="39" pan="0" pos="144" len="108" vol="85"/>
+          <note key="51" pan="0" pos="156" len="132" vol="123"/>
+          <note key="38" pan="0" pos="276" len="108" vol="85"/>
+          <note key="50" pan="0" pos="324" len="132" vol="123"/>
+          <note key="39" pan="0" pos="408" len="108" vol="85"/>
+          <note key="52" pan="0" pos="492" len="36" vol="112"/>
+          <note key="53" pan="0" pos="540" len="36" vol="78"/>
+          <note key="52" pan="0" pos="588" len="36" vol="80"/>
+          <note key="39" pan="0" pos="864" len="108" vol="85"/>
+          <note key="40" pan="0" pos="996" len="108" vol="85"/>
+          <note key="41" pan="0" pos="1128" len="108" vol="65"/>
+          <note key="42" pan="0" pos="1260" len="108" vol="70"/>
+          <note key="40" pan="0" pos="1392" len="108" vol="70"/>
+          <note key="42" pan="0" pos="1536" len="36" vol="100"/>
+          <note key="43" pan="0" pos="1584" len="36" vol="100"/>
+          <note key="42" pan="0" pos="1632" len="36" vol="100"/>
+          <note key="44" pan="0" pos="1692" len="96" vol="82"/>
+          <note key="46" pan="0" pos="1836" len="108" vol="82"/>
+          <note key="42" pan="0" pos="1992" len="108" vol="82"/>
+        </pattern>
+      </track>
+    </trackcontainer>
+    <track name="Automation track" solo="0" muted="0" type="6">
+      <automationtrack/>
+      <automationpattern mute="0" tens="1" pos="0" prog="0" name="Numerator" len="192"/>
+      <automationpattern mute="0" tens="1" pos="0" prog="0" name="Denominator" len="192"/>
+      <automationpattern mute="0" tens="1" pos="0" prog="0" name="Tempo" len="192"/>
+      <automationpattern mute="0" tens="1" pos="0" prog="0" name="Master volume" len="192"/>
+      <automationpattern mute="0" tens="1" pos="0" prog="0" name="Master pitch" len="192"/>
+    </track>
+    <fxmixer width="543" y="313" minimized="0" x="5" visible="0" height="333" maximized="0">
+      <fxchannel soloed="0" volume="1.209" name="Master" muted="0" num="0">
+        <fxchain enabled="0" numofeffects="0"/>
+      </fxchannel>
+    </fxmixer>
+    <ControllerRackView width="350" y="307" minimized="0" x="628" visible="0" height="200" maximized="0"/>
+    <pianoroll width="860" y="8" minimized="0" x="5" visible="0" height="470" maximized="0"/>
+    <automationeditor width="860" y="4" minimized="0" x="1" visible="0" height="400" maximized="0"/>
+    <projectnotes width="679" y="13" minimized="0" x="700" visible="0" height="400" maximized="0"><![CDATA[<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<html><head><meta name="qrichtext" content="1" /><style type="text/css">
+p, li { white-space: pre-wrap; }
+</style></head><body style=" font-family:'MS Shell Dlg 2'; font-size:7.5pt; font-weight:400; font-style:normal;">
+<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /></p></body></html>]]></projectnotes>
+    <timeline lp1pos="192" lpstate="0" lp0pos="0"/>
+    <controllers/>
+  </song>
+</lmms-project>
