@@ -365,8 +365,8 @@ header {
     width: 400px;
     height: 400px;
     background-color: purple;
-    margin: 40px auto;
-    transform: translateY(30px);
+    margin: 0px;
+    transform: none;
 
 }
 .square {
@@ -394,4 +394,40 @@ header {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+.square.selected {
+    outline: 3px solid #D8C9F2;
+    outline-offset: -3px;
+}
+
+
+.square.legal-move {
+    box-shadow: inset 0 0 0 4px #D8C9F2;
+}
+
+.board-container {
+    display: grid;
+    grid-template-columns: 25px 400px;
+    grid-template-rows: 400px 25px;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.coordinates-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    color: #D8C9F2;
+    font-family: 'Inter', sans-serif;
+}
+
+.coordinates-bottom {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: #D8C9F2;
+    font-family: 'Inter', sans-serif;
 }
