@@ -4,7 +4,45 @@ const board = document.getElementById("chessboard");
 import { Chess } from "chess.js";
 
 const chess = new Chess();
-let selectedPiece = null;
+// Convierte el estado de chess.js en elementos visuales
+function renderBoard() {
+
+    const squares = document.querySelectorAll(".square");
+
+    squares.forEach(square => {
+
+        const coordinate = square.dataset.coordinate.toLowerCase();
+        const piece = chess.get(coordinate);
+
+        // Limpiamos la casilla
+        square.innerHTML = "";
+
+        // Si no hay pieza, seguimos con la siguiente casilla
+        if (!piece) return;
+
+        const pieza = document.createElement("img");
+
+        const colorName = piece.color === "w" ? "White" : "Black";
+
+        const pieceNames = {
+            p: "Pawn",
+            r: "Rook",
+            n: "Knight",
+            b: "Bishop",
+            q: "Queen",
+            k: "King"
+        };
+
+        const pieceName = pieceNames[piece.type];
+
+        pieza.src = `/Pieces/${colorName}/${pieceName} ${colorName} Outline.svg`;
+
+        pieza.dataset.piece = pieceName;
+        pieza.dataset.color = piece.color === "w" ? "white" : "black";
+
+        square.appendChild(pieza);
+    });
+}
 let selectedSquare = null;
 //cambio de turno
 function clearLegalMoves() {
@@ -30,6 +68,224 @@ function showLegalMoves(square) {
         targetSquare.classList.add("legal-move");
     }
 }
+function getVisibleSquares(square) {
+
+    const coordinate = square.dataset.coordinate.toLowerCase();
+    const piece = chess.get(coordinate);
+
+    if (!piece) return [];
+    const visibleSquares = [];
+    const directions = [
+    [1, 1],
+    [-1, 1],
+    [1, -1],
+    [-1, -1]
+    ];
+    const rookDirections = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1]
+    ];
+    const knightDirections = [
+    [1, 2],
+    [2, 1],
+    [-1, 2],
+    [-2, 1],
+    [1, -2],
+    [2, -1],
+    [-1, -2],
+    [-2, -1]
+    ];
+    const kingDirections = [
+    [1, 1],
+    [1, 0],
+    [1, -1],
+    [0, 1],
+    [0, -1],
+    [-1, 1],
+    [-1, 0],
+    [-1, -1]
+    ];
+    
+    if (piece.type === "p") {
+    // Aquí irá toda la lógica actual del peón
+    const direction = piece.color === "w" ? 1 : -1;
+
+    const file = coordinate.charCodeAt(0) - 97;
+    const rank = Number(coordinate[1]);
+
+    const forwardRank = rank + direction;
+
+    if (forwardRank >= 1 && forwardRank <= 8) {
+
+        const forwardSquare =
+            String.fromCharCode(97 + file) + forwardRank;
+
+        const forwardPiece = chess.get(forwardSquare);
+
+        if (!forwardPiece) {
+
+            visibleSquares.push(forwardSquare);
+
+            const initialRank = piece.color === "w" ? 2 : 7;
+
+            if (rank === initialRank) {
+
+                const doubleForwardRank = rank + (direction * 2);
+
+                const doubleForwardSquare =
+                    String.fromCharCode(97 + file) + doubleForwardRank;
+
+                const doubleForwardPiece = chess.get(doubleForwardSquare);
+
+                if (!doubleForwardPiece) {
+                    visibleSquares.push(doubleForwardSquare);
+                }
+            }
+        }
+
+        // Diagonal izquierda
+        if (file > 0) {
+            const leftSquare =
+                String.fromCharCode(96 + file) + forwardRank;
+
+            visibleSquares.push(leftSquare);
+        }
+
+        // Diagonal derecha
+        if (file < 7) {
+            const rightSquare =
+                String.fromCharCode(98 + file) + forwardRank;
+
+            visibleSquares.push(rightSquare);
+        }
+    }
+
+    }
+
+    if (piece.type === "b" || piece.type === "q") {
+        
+        const file = coordinate.charCodeAt(0) - 97;
+        const rank = Number(coordinate[1]);
+
+        for (const [fileDirection, rankDirection] of directions) {
+            
+            let currentFile = file + fileDirection;
+            let currentRank = rank + rankDirection;
+            while (
+                currentFile >= 0 && currentFile <= 7 &&
+                currentRank >= 1 && currentRank <= 8
+            ) {
+                const targetCoordinate =
+                String.fromCharCode(97 + currentFile) + currentRank;
+                visibleSquares.push(targetCoordinate);
+                const targetPiece = chess.get(targetCoordinate);
+                if (targetPiece) {
+                    break;
+                }
+                currentFile += fileDirection;
+                currentRank += rankDirection;
+            }
+        
+        }
+        
+
+    }
+    if (piece.type === "r" || piece.type === "q") {
+        const file = coordinate.charCodeAt(0) - 97;
+        const rank = Number(coordinate[1]);
+        for (const [fileDirection, rankDirection] of rookDirections) {
+            
+            let currentFile = file + fileDirection;
+            let currentRank = rank + rankDirection;
+            while (
+                currentFile >= 0 && currentFile <= 7 &&
+                currentRank >= 1 && currentRank <= 8
+            ) {
+                const targetCoordinate =
+                String.fromCharCode(97 + currentFile) + currentRank;
+                visibleSquares.push(targetCoordinate);
+                const targetPiece = chess.get(targetCoordinate);
+                if (targetPiece) {
+                    break;
+                }
+                currentFile += fileDirection;
+                currentRank += rankDirection;
+            }
+        
+        }
+    }
+    if (piece.type === "n") {
+
+    const file = coordinate.charCodeAt(0) - 97;
+    const rank = Number(coordinate[1]);
+
+    for (const [fileDirection, rankDirection] of knightDirections) {
+
+        const currentFile = file + fileDirection;
+        const currentRank = rank + rankDirection;
+
+        if (
+            currentFile >= 0 && currentFile <= 7 &&
+            currentRank >= 1 && currentRank <= 8
+        ) {
+
+            const targetCoordinate =
+                String.fromCharCode(97 + currentFile) + currentRank;
+
+            visibleSquares.push(targetCoordinate);
+            }
+        }
+    }
+    if (piece.type === "k") {
+
+    const file = coordinate.charCodeAt(0) - 97;
+    const rank = Number(coordinate[1]);
+
+    for (const [fileDirection, rankDirection] of kingDirections) {
+
+        const currentFile = file + fileDirection;
+        const currentRank = rank + rankDirection;
+
+        if (
+            currentFile >= 0 && currentFile <= 7 &&
+            currentRank >= 1 && currentRank <= 8
+        ) {
+
+            const targetCoordinate =
+                String.fromCharCode(97 + currentFile) + currentRank;
+
+            visibleSquares.push(targetCoordinate);
+            }
+        }
+    }
+
+    return visibleSquares;
+
+    
+}
+function showVisibility(square) {
+
+    const visibleSquares = getVisibleSquares(square);
+
+    for (const coordinate of visibleSquares) {
+
+        const targetSquare = document.querySelector(
+            `[data-coordinate="${coordinate.toUpperCase()}"]`
+        );
+
+        targetSquare.classList.add("visible");
+    }
+}
+function clearVisibility() {
+
+    const visibleSquares = document.querySelectorAll(".visible");
+
+    visibleSquares.forEach(square => {
+        square.classList.remove("visible");
+    });
+}
 //variables para las coordenadas del tablero
 const columnas = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const filas = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -50,30 +306,31 @@ for (let fila = 0; fila < 8; fila++) {
 
 square.addEventListener("click", function() {
 
-    const turnColor = chess.turn() === "w" ? "white" : "black";
-
     // Si no hay ninguna pieza seleccionada
-    if (selectedPiece === null) {
+    if (selectedSquare === null) {
 
-        if (square.children.length === 0) {
-            return;
-        }
+        const piece = chess.get(square.dataset.coordinate.toLowerCase());
 
-        if (square.children[0].dataset.color !== turnColor) {
+        // Si la casilla está vacía, no hacemos nada
+        if (!piece) return;
+
+        // Comprobamos que la pieza pertenezca al turno actual
+        if (piece.color !== chess.turn()) {
             console.log("No es tu turno");
             return;
         }
 
-        selectedPiece = square.children[0];
         selectedSquare = square;
 
         square.classList.add("selected");
 
         clearLegalMoves();
         showLegalMoves(square);
+        showVisibility(square);
 
         return;
     }
+
 
     // Si hacemos clic en la misma pieza, la deseleccionamos
     if (square === selectedSquare) {
@@ -81,8 +338,8 @@ square.addEventListener("click", function() {
         selectedSquare.classList.remove("selected");
 
         clearLegalMoves();
+        clearVisibility();
 
-        selectedPiece = null;
         selectedSquare = null;
 
         return;
@@ -102,12 +359,13 @@ square.addEventListener("click", function() {
 
     if (isLegal) {
 
-        const movingPiece = selectedPiece;
 
         // Registramos el movimiento en chess.js
+        const movingPiece = chess.get(from);
+
         const isPromotion =
-            movingPiece.dataset.piece === "Pawn" &&
-            (to.endsWith("8") || to.endsWith("1"));
+        movingPiece.type === "p" &&
+        (to.endsWith("8") || to.endsWith("1"));
 
         chess.move({
             from: from,
@@ -115,58 +373,39 @@ square.addEventListener("click", function() {
             ...(isPromotion ? { promotion: "q" } : {})
         });
 
-        // Si hay una pieza enemiga, la retiramos
-        if (square.children.length > 0) {
-            square.removeChild(square.children[0]);
-        }
-
-        // Movemos la pieza visualmente
-        square.appendChild(movingPiece);
-
-        // Actualizamos la imagen si hubo promoción
-        if (isPromotion) {
-            movingPiece.dataset.piece = "Queen";
-
-            const colorName = movingPiece.dataset.color === "white"
-                ? "White"
-                : "Black";
-
-            movingPiece.src =
-                `../public/pieces/${movingPiece.dataset.color}/Queen ${colorName} Outline.svg`;
-        }
+        clearVisibility();
 
         selectedSquare.classList.remove("selected");
 
         clearLegalMoves();
 
-        selectedPiece = null;
         selectedSquare = null;
+
+        renderBoard();
+        updateFog();
+
 
         console.log("Movimiento realizado:", from, "->", to);
         console.log("Siguiente turno:", chess.turn());
-        if (chess.isCheckmate()) {
-            console.log("¡JAQUE MATE!")
-        }
-        else if (chess.isCheck()) {
-            console.log("¡JAQUE!");
-        }
 
     } else if (
-        square.children.length > 0 &&
-        square.children[0].dataset.color === turnColor
+    chess.get(to) &&
+    chess.get(to).color === chess.turn()
     ) {
+
 
         // Cambiamos la pieza seleccionada
         selectedSquare.classList.remove("selected");
 
         clearLegalMoves();
+        clearVisibility();
 
-        selectedPiece = square.children[0];
         selectedSquare = square;
 
         square.classList.add("selected");
 
         showLegalMoves(square);
+        showVisibility(square);
 
     } else {
         console.log("Movimiento ilegal");
@@ -174,99 +413,33 @@ square.addEventListener("click", function() {
 
 });    }
 }
-//agregar las piezas al tablero
-const squares = document.querySelectorAll(".square");
 
-//arreglo de piezas para cada fila
+// Dibujamos las piezas iniciales
+renderBoard();
+function updateFog() {
 
-//piezas negras
-const filaNegra = [
-    "Rook",
-    "Knight",
-    "Bishop",
-    "Queen",
-    "King",
-    "Bishop",
-    "Knight",
-    "Rook"
-]; 
+    const squares = document.querySelectorAll(".square");
 
-//peones negros
-const peonesNegros = [
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn"
-]; 
+    const currentTurn = chess.turn();
 
-//piezas blancas
-const filaBlanca = [
-    "Rook",
-    "Knight",
-    "Bishop",
-    "Queen",
-    "King",
-    "Bishop",
-    "Knight",
-    "Rook"
-];
+    squares.forEach(square => {
 
+        const coordinate = square.dataset.coordinate.toLowerCase();
 
-//peones blancos
-const peonesBlancos = [
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn",
-    "Pawn"
-];
+        const piece = chess.get(coordinate);
 
+        if (!piece || piece.color !== currentTurn) {
+            square.classList.add("fogged");
+        } else {
+            square.classList.remove("fogged");
+        }
 
-//poner las piezas
-for (let i = 0; i < filaNegra.length; i++) {
-    const pieza = document.createElement("img");
-
-    pieza.src = `../public/pieces/black/${filaNegra[i]} Black Outline.svg`;
-    
-    pieza.dataset.piece = filaNegra[i];
-    pieza.dataset.color = "black";
-
-    squares[i].appendChild(pieza);
+    });
 }
-for (let i = 0; i < peonesNegros.length; i++) {
-    const pieza = document.createElement("img");
-
-    pieza.src = `../public/pieces/black/${peonesNegros[i]} Black Outline.svg`;
-    
-    pieza.dataset.piece = peonesNegros[i];
-    pieza.dataset.color = "black";
-
-
-    squares[i + 8].appendChild(pieza);
-}
-for (let i = 0; i < filaBlanca.length; i++) {
-    const pieza = document.createElement("img");
-
-    pieza.src = `../public/pieces/white/${filaBlanca[i]} White Outline.svg`;
-    pieza.dataset.piece = filaBlanca[i];
-    pieza.dataset.color = "white";
-
-    squares[i + 56].appendChild(pieza);
-}
-for (let i = 0; i < peonesBlancos.length; i++) {
-    const pieza = document.createElement("img");
-
-    pieza.src = `../public/pieces/white/${peonesBlancos[i]} White Outline.svg`;
-    pieza.dataset.piece = peonesBlancos[i];
-    pieza.dataset.color = "white";
-
-    squares[i + 48].appendChild(pieza);
-}
-
+updateFog();
+console.log(
+    "Visión del peón E7:",
+    getVisibleSquares(
+        document.querySelector('[data-coordinate="E7"]')
+    )
+);

@@ -431,3 +431,9 @@ header {
     color: #D8C9F2;
     font-family: 'Inter', sans-serif;
 }
+.fogged {
+    filter: brightness(0);
+}
+.visible {
+    filter: brightness(1) !important;
+}

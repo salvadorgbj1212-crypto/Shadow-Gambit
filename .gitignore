@@ -31,3 +31,8 @@ dist-ssr
 Thumbs.db
 # Backup files
 *.bak
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
